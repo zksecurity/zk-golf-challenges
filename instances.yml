@@ -645,6 +645,239 @@ google-id-token-claims-extraction:
   baseline:
     allocations: 1370541
     constraints: 1446970
+poseidon-bn254-bls12-381:
+  type: public
+  instance: PoseidonBN254BLS12381
+  config: configs/PoseidonBN254BLS12381.json
+  cost: Challenge/Instances/PoseidonBN254BLS12381/Cost.lean
+  namespace: Solution.PoseidonBN254BLS12381
+  files:
+  - configs/PoseidonBN254BLS12381.json
+  - Challenge/Utils/CostR1CS.lean
+  - Challenge/Utils/WitgenIR.lean
+  - Challenge/Specs/BLS12381Fr.lean
+  - Challenge/Specs/PoseidonBN254.lean
+  - Challenge/Instances/PoseidonBN254BLS12381
+  - Challenge/Utils/ComputableWitnessLemmas.lean
+  - Solution/PoseidonBN254BLS12381
+  - Tests/PoseidonBN254BLS12381.lean
+  - Measure/PoseidonBN254BLS12381.lean
+  content:
+    title: BN254 Poseidon in BLS12-381
+    description: 'Compute circomlib Poseidon(x, y) in an R1CS over the BLS12-381 scalar
+      field.
+
+      Each input wire holds a canonical BN254 scalar. Return its canonical digest
+
+      in one output wire. Start from [0, x, y] and return lane zero after the
+
+      width-three Poseidon permutation. Minimize witness allocations plus constraints.
+
+      '
+    tags:
+    - poseidon
+    - non-native-arithmetic
+    - bls12-381-fr
+  baseline:
+    allocations: 1304336
+    constraints: 1315927
+poseidon-bn254-gf2:
+  type: public
+  instance: PoseidonBN254GF2
+  config: configs/PoseidonBN254GF2.json
+  cost: Challenge/Instances/PoseidonBN254GF2/Cost.lean
+  namespace: Solution.PoseidonBN254GF2
+  files:
+  - configs/PoseidonBN254GF2.json
+  - Challenge/Utils/CostR1CS.lean
+  - Challenge/Utils/F2Bits.lean
+  - Challenge/Utils/WitgenIR.lean
+  - Challenge/Specs/PoseidonBN254.lean
+  - Challenge/Instances/PoseidonBN254GF2
+  - Solution/PoseidonBN254GF2
+  - Tests/PoseidonBN254GF2.lean
+  - Measure/PoseidonBN254GF2.lean
+  content:
+    title: BN254 Poseidon in GF(2)
+    description: 'Compute circomlib Poseidon(x, y) in an R1CS over GF(2). Each input
+      is a
+
+      canonical BN254 scalar encoded in 254 little-endian wires. Return the
+
+      canonical digest in the same encoding. Start from [0, x, y] and return
+
+      lane zero after the width-three Poseidon permutation. Minimize witness
+
+      allocations plus constraints.
+
+      '
+    tags:
+    - poseidon
+    - binary-circuits
+    - gf2
+  baseline:
+    allocations: 112513350
+    constraints: 112513350
+babyjubjub-scalar-mul-bls12-381:
+  type: public
+  instance: BabyJubJubScalarMulBLS12381
+  config: configs/BabyJubJubScalarMulBLS12381.json
+  cost: Challenge/Instances/BabyJubJubScalarMulBLS12381/Cost.lean
+  namespace: Solution.BabyJubJubScalarMulBLS12381
+  files:
+  - configs/BabyJubJubScalarMulBLS12381.json
+  - Challenge/Utils/CostR1CS.lean
+  - Challenge/Utils/WitgenIR.lean
+  - Challenge/Utils/ComputableWitnessLemmas.lean
+  - Challenge/Specs/BLS12381Fr.lean
+  - Challenge/Specs/BabyJubJub.lean
+  - Challenge/Instances/BabyJubJubScalarMulBLS12381
+  - Solution/BabyJubJubScalarMulBLS12381
+  - Tests/BabyJubJubScalarMulBLS12381.lean
+  - Measure/BabyJubJubScalarMulBLS12381.lean
+  content:
+    title: BabyJubJub Scalar Multiplication in BLS12-381
+    description: 'Compute [k]P on circomlib''s BabyJubJub curve in an R1CS over the
+      BLS12-381
+
+      scalar field. The scalar k is any 254-bit integer and P is a canonical point
+      on
+
+      the curve, each value in one wire. Return the canonical affine coordinates of
+
+      [k]P, defined by most-significant-bit-first double-and-add with the complete
+
+      twisted Edwards law. Minimize witness allocations plus constraints.
+
+      '
+    tags:
+    - elliptic-curve
+    - babyjubjub
+    - non-native-arithmetic
+    - bls12-381-fr
+  baseline:
+    allocations: 6681470
+    constraints: 6741671
+babyjubjub-fixed-base-scalar-mul-bls12-381:
+  type: public
+  instance: BabyJubJubScalarMulFixedBaseBLS12381
+  config: configs/BabyJubJubScalarMulFixedBaseBLS12381.json
+  cost: Challenge/Instances/BabyJubJubScalarMulFixedBaseBLS12381/Cost.lean
+  namespace: Solution.BabyJubJubScalarMulFixedBaseBLS12381
+  files:
+  - configs/BabyJubJubScalarMulFixedBaseBLS12381.json
+  - Challenge/Utils/CostR1CS.lean
+  - Challenge/Utils/WitgenIR.lean
+  - Challenge/Utils/ComputableWitnessLemmas.lean
+  - Challenge/Specs/BLS12381Fr.lean
+  - Challenge/Specs/BabyJubJub.lean
+  - Challenge/Instances/BabyJubJubScalarMulFixedBaseBLS12381
+  - Solution/BabyJubJubScalarMulFixedBaseBLS12381
+  - Tests/BabyJubJubScalarMulFixedBaseBLS12381.lean
+  content:
+    title: BabyJubJub Fixed-Base Scalar Multiplication in BLS12-381
+    description: 'Compute [k]Base8 for circomlib''s BabyJubJub base point in an R1CS
+      over the
+
+      BLS12-381 scalar field. The scalar k is any 254-bit integer in one wire. Return
+
+      the canonical affine coordinates of the result, one wire each, defined by
+
+      most-significant-bit-first double-and-add with the complete twisted Edwards
+      law.
+
+      Minimize witness allocations plus constraints.
+
+      '
+    tags:
+    - elliptic-curve
+    - babyjubjub
+    - non-native-arithmetic
+    - bls12-381-fr
+  baseline:
+    allocations: 6680962
+    constraints: 6741161
+babyjubjub-scalar-mul-gf2:
+  type: public
+  instance: BabyJubJubScalarMulGF2
+  config: configs/BabyJubJubScalarMulGF2.json
+  cost: Challenge/Instances/BabyJubJubScalarMulGF2/Cost.lean
+  namespace: Solution.BabyJubJubScalarMulGF2
+  files:
+  - configs/BabyJubJubScalarMulGF2.json
+  - Challenge/Utils/CostR1CS.lean
+  - Challenge/Utils/F2Bits.lean
+  - Challenge/Utils/WitgenIR.lean
+  - Challenge/Utils/ComputableWitnessLemmas.lean
+  - Challenge/Specs/BabyJubJub.lean
+  - Challenge/Instances/BabyJubJubScalarMulGF2
+  - Solution/BabyJubJubScalarMulGF2
+  - Tests/BabyJubJubScalarMulGF2.lean
+  - Measure/BabyJubJubScalarMulGF2.lean
+  content:
+    title: BabyJubJub Scalar Multiplication in GF(2)
+    description: 'Compute [k]P on circomlib''s BabyJubJub curve in an R1CS over GF(2).
+      The
+
+      scalar k is any 254-bit integer and P is a canonical point on the curve, each
+
+      value in 254 little-endian wires. Return the canonical affine coordinates of
+
+      [k]P in the same encoding, defined by most-significant-bit-first double-and-add
+
+      with the complete twisted Edwards law. Minimize witness allocations plus
+
+      constraints.
+
+      '
+    tags:
+    - elliptic-curve
+    - babyjubjub
+    - binary-circuits
+    - gf2
+  baseline:
+    allocations: 696698188
+    constraints: 696698188
+babyjubjub-fixed-base-scalar-mul-gf2:
+  type: public
+  instance: BabyJubJubScalarMulFixedBaseGF2
+  config: configs/BabyJubJubScalarMulFixedBaseGF2.json
+  cost: Challenge/Instances/BabyJubJubScalarMulFixedBaseGF2/Cost.lean
+  namespace: Solution.BabyJubJubScalarMulFixedBaseGF2
+  files:
+  - configs/BabyJubJubScalarMulFixedBaseGF2.json
+  - Challenge/Utils/CostR1CS.lean
+  - Challenge/Utils/F2Bits.lean
+  - Challenge/Utils/WitgenIR.lean
+  - Challenge/Utils/ComputableWitnessLemmas.lean
+  - Challenge/Specs/BabyJubJub.lean
+  - Challenge/Instances/BabyJubJubScalarMulFixedBaseGF2
+  - Solution/BabyJubJubScalarMulFixedBaseGF2
+  - Tests/BabyJubJubScalarMulFixedBaseGF2.lean
+  - Measure/BabyJubJubScalarMulFixedBaseGF2.lean
+  content:
+    title: BabyJubJub Fixed-Base Scalar Multiplication in GF(2)
+    description: 'Compute [k]Base8 for circomlib''s BabyJubJub base point in an R1CS
+      over GF(2).
+
+      The scalar k is any 254-bit integer in 254 little-endian wires. Return the
+
+      canonical affine coordinates of the result in the same encoding, defined by
+
+      most-significant-bit-first double-and-add with the complete twisted Edwards
+      law.
+
+      Minimize witness allocations plus constraints.
+
+      '
+    tags:
+    - elliptic-curve
+    - babyjubjub
+    - binary-circuits
+    - gf2
+  baseline:
+    allocations: 564375046
+    constraints: 564375046
 gf2-sha256-compress-canonical:
   type: public
   instance: SHA256CompressGF2Canonical

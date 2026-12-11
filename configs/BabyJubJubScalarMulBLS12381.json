@@ -1,0 +1,23 @@
+{
+  "challenge_module": "Challenge.Instances.BabyJubJubScalarMulBLS12381.Challenge",
+  "solution_module": "Solution.BabyJubJubScalarMulBLS12381.Main",
+  "theorem_names": [
+    "Solution.BabyJubJubScalarMulBLS12381.soundness",
+    "Solution.BabyJubJubScalarMulBLS12381.completeness",
+    "Solution.BabyJubJubScalarMulBLS12381.mainCost",
+    "Solution.BabyJubJubScalarMulBLS12381.isR1CS",
+    "Solution.BabyJubJubScalarMulBLS12381.witgenIsIR",
+    "Solution.BabyJubJubScalarMulBLS12381.computableWitness",
+    "Solution.BabyJubJubScalarMulBLS12381.requirementsChannelsLawful"
+  ],
+  "definition_names": [
+    "Solution.BabyJubJubScalarMulBLS12381.main",
+    "Solution.BabyJubJubScalarMulBLS12381.elaborated"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

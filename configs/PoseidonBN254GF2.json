@@ -1,0 +1,23 @@
+{
+  "challenge_module": "Challenge.Instances.PoseidonBN254GF2.Challenge",
+  "solution_module": "Solution.PoseidonBN254GF2.Main",
+  "theorem_names": [
+    "Solution.PoseidonBN254GF2.soundness",
+    "Solution.PoseidonBN254GF2.completeness",
+    "Solution.PoseidonBN254GF2.mainCost",
+    "Solution.PoseidonBN254GF2.isR1CS",
+    "Solution.PoseidonBN254GF2.witgenIsIR",
+    "Solution.PoseidonBN254GF2.computableWitness",
+    "Solution.PoseidonBN254GF2.requirementsChannelsLawful"
+  ],
+  "definition_names": [
+    "Solution.PoseidonBN254GF2.main",
+    "Solution.PoseidonBN254GF2.elaborated"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

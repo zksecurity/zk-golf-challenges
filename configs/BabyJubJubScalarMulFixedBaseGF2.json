@@ -1,0 +1,23 @@
+{
+  "challenge_module": "Challenge.Instances.BabyJubJubScalarMulFixedBaseGF2.Challenge",
+  "solution_module": "Solution.BabyJubJubScalarMulFixedBaseGF2.Main",
+  "theorem_names": [
+    "Solution.BabyJubJubScalarMulFixedBaseGF2.soundness",
+    "Solution.BabyJubJubScalarMulFixedBaseGF2.completeness",
+    "Solution.BabyJubJubScalarMulFixedBaseGF2.mainCost",
+    "Solution.BabyJubJubScalarMulFixedBaseGF2.isR1CS",
+    "Solution.BabyJubJubScalarMulFixedBaseGF2.witgenIsIR",
+    "Solution.BabyJubJubScalarMulFixedBaseGF2.computableWitness",
+    "Solution.BabyJubJubScalarMulFixedBaseGF2.requirementsChannelsLawful"
+  ],
+  "definition_names": [
+    "Solution.BabyJubJubScalarMulFixedBaseGF2.main",
+    "Solution.BabyJubJubScalarMulFixedBaseGF2.elaborated"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}
